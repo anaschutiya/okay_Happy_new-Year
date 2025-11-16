@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 - Celebrate in Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: #0a0a1a;
+            color: #fff;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #2d1b4e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-year {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            margin-bottom: 2rem;
+        }
+
+        .loading-text {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #c0c0c0;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+        }
+
+        .progress-bar-container {
+            width: 80%;
+            max-width: 500px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+            background-size: 200% 100%;
+            border-radius: 50px;
+            width: 0%;
+            animation: progressFill 5s ease-out forwards, shimmer 2s ease infinite;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes progressFill {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .loading-percentage {
+            margin-top: 1.5rem;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #2d1b4e 100%);
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+            box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .year {
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite, float 3s ease-in-out infinite;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 80px rgba(255, 215, 0, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .message {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+            background: linear-gradient(90deg, #fff, #e0e0e0, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1s;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.6;
+            color: #c0c0c0;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 800px;
+            width: 100%;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.5s;
+        }
+
+        .countdown-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .countdown-value {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: bold;
+            color: #ffd700;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown-label {
+            font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+            color: #c0c0c0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: firework 1.5s ease-out forwards;
+        }
+
+        @keyframes firework {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .cta-button {
+            margin-top: 3rem;
+            padding: 1.2rem 3rem;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border: none;
+            border-radius: 50px;
+            color: #0a0a1a;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 2s;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        }
+
+        .stats-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, #2d1b4e 0%, #1a0a2e 100%);
+            position: relative;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: rgba(255, 215, 0, 0.08);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #c0c0c0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .wishes-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, #1a0a2e 0%, #0a0a1a 100%);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffd700, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #c0c0c0;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .wish-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .wish-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .wish-text {
+            color: #c0c0c0;
+            line-height: 1.6;
+        }
+
+        .timeline-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a0a2e 100%);
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffd700, transparent);
+        }
+
+        .timeline-item {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            width: calc(50% - 3rem);
+            transition: all 0.4s ease;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.3);
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .timeline-date {
+            font-size: 1.2rem;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .timeline-text {
+            color: #c0c0c0;
+            line-height: 1.6;
+        }
+
+        .resolutions-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, #1a0a2e 0%, #2d1b4e 100%);
+        }
+
+        .resolutions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .resolution-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .resolution-category {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .resolution-category:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 215, 0, 0.08);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .resolution-category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .resolution-category-title {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+        }
+
+        .resolution-list {
+            list-style: none;
+        }
+
+        .resolution-list li {
+            padding: 0.8rem 0;
+            color: #c0c0c0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .resolution-list li:hover {
+            color: #ffd700;
+            padding-left: 1rem;
+        }
+
+        .resolution-list li::before {
+            content: '✨ ';
+            margin-right: 0.5rem;
+        }
+
+
+
+        .quote-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-text {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-style: italic;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .quote-author {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: #ffd700;
+        }
+
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a0a2e 100%);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #ffd700, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-text {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #c0c0c0;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn-secondary {
+            padding: 1.2rem 3rem;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+        }
+
+        .cta-btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: scale(1.05);
+        }
+
+        footer {
+            padding: 3rem 2rem;
+            background: #0a0a1a;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .footer-text {
+            color: #c0c0c0;
+            font-size: 1rem;
+        }
+
+        .footer-heart {
+            color: #ffd700;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @media (max-width: 768px) {
+            .countdown {
+                gap: 1rem;
+            }
+            
+            .countdown-item {
+                padding: 1rem;
+            }
+            
+            .wishes-section, .stats-section, .timeline-section, .resolutions-section, .quote-section, .cta-section {
+                padding: 3rem 1rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+            }
+
+            .timeline-icon {
+                left: 30px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .year {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-year">2026</div>
+            <div class="loading-text">LOADING CELEBRATION...</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="loading-percentage" id="loadingPercentage">0%</div>
+        </div>
+        <!-- Loading Screen Audio -->
+        <audio id="loadingAudio" src="videoplayback.mp3" preload="auto" autoplay muted loop></audio>
+    </div>
+
+    <section class="hero">
+        <h1 class="year">2026</h1>
+        <p class="message">Happy New Year!</p>
+        <p class="subtitle">Counting down to an amazing year filled with joy, prosperity, and endless possibilities</p>
+        
+        <div class="countdown">
+            <div class="countdown-item">
+                <span class="countdown-value" id="days">00</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-value" id="hours">00</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-value" id="minutes">00</span>
+                <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-value" id="seconds">00</span>
+                <span class="countdown-label">Seconds</span>
+            </div>
+        </div>
+
+        <button class="cta-button" onclick="celebrate()">Celebrate 🎉</button>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" data-target="365">0</div>
+                <div class="stat-label">Days of Possibilities</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="8760">0</div>
+                <div class="stat-label">Hours of Opportunities</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="525600">0</div>
+                <div class="stat-label">Minutes of Adventure</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="31536000">0</div>
+                <div class="stat-label">Seconds of Magic</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="wishes-section">
+        <h2 class="section-title">New Year Wishes</h2>
+        <p class="section-subtitle">May 2026 bring you countless moments of joy, success, and fulfillment in every aspect of your life</p>
+        <div class="wishes-grid">
+            <div class="wish-card">
+                <div class="wish-icon">✨</div>
+                <h3 class="wish-title">Dreams Come True</h3>
+                <p class="wish-text">May all your dreams and aspirations become reality in this wonderful new year.</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">💎</div>
+                <h3 class="wish-title">Success & Prosperity</h3>
+                <p class="wish-text">Wishing you abundant success and prosperity in all your endeavors.</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">❤️</div>
+                <h3 class="wish-title">Love & Happiness</h3>
+                <p class="wish-text">May your heart be filled with love, joy, and countless moments of happiness.</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🌟</div>
+                <h3 class="wish-title">New Adventures</h3>
+                <p class="wish-text">Embrace new opportunities and embark on exciting adventures that await you.</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🎯</div>
+                <h3 class="wish-title">Goals Achieved</h3>
+                <p class="wish-text">May you reach and surpass all your goals with determination and grace.</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🌈</div>
+                <h3 class="wish-title">Colorful Moments</h3>
+                <p class="wish-text">Experience a year painted with vibrant colors of joy, laughter, and success.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <h2 class="section-title">Your 2026 Journey</h2>
+        <p class="section-subtitle">A roadmap of milestones and memories waiting to be created</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-icon">🎊</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">January - March</div>
+                    <h3 class="timeline-title">Fresh Beginnings</h3>
+                    <p class="timeline-text">Start the year with renewed energy, set meaningful goals, and establish positive habits that will carry you through the year.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-icon">🌸</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">April - June</div>
+                    <h3 class="timeline-title">Blooming Growth</h3>
+                    <p class="timeline-text">Watch your efforts blossom as you make significant progress towards your dreams and discover new passions along the way.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-icon">☀️</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">July - September</div>
+                    <h3 class="timeline-title">Summer Success</h3>
+                    <p class="timeline-text">Celebrate your achievements, enjoy well-deserved breaks, and continue building momentum for the second half of the year.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-icon">🍂</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">October - December</div>
+                    <h3 class="timeline-title">Harvest & Reflect</h3>
+                    <p class="timeline-text">Reap the rewards of your hard work, reflect on your journey, and prepare for an even more amazing year ahead.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resolutions-section">
+        <h2 class="section-title">Popular 2026 Resolutions</h2>
+        <p class="section-subtitle">Get inspired by the most impactful resolutions for the new year</p>
+        <div class="resolution-categories">
+            <div class="resolution-category">
+                <div class="resolution-category-icon">💪</div>
+                <h3 class="resolution-category-title">Health & Fitness</h3>
+                <ul class="resolution-list">
+                    <li>Exercise 30 minutes daily</li>
+                    <li>Drink more water</li>
+                    <li>Eat healthier meals</li>
+                    <li>Get 8 hours of sleep</li>
+                    <li>Practice mindfulness</li>
+                </ul>
+            </div>
+            <div class="resolution-category">
+                <div class="resolution-category-icon">📚</div>
+                <h3 class="resolution-category-title">Personal Growth</h3>
+                <ul class="resolution-list">
+                    <li>Read 24 books this year</li>
+                    <li>Learn a new skill</li>
+                    <li>Take an online course</li>
+                    <li>Practice gratitude daily</li>
+                    <li>Start journaling</li>
+                </ul>
+            </div>
+            <div class="resolution-category">
+                <div class="resolution-category-icon">💰</div>
+                <h3 class="resolution-category-title">Financial Goals</h3>
+                <ul class="resolution-list">
+                    <li>Save 20% of income</li>
+                    <li>Create a budget plan</li>
+                    <li>Invest wisely</li>
+                    <li>Pay off debts</li>
+                    <li>Build emergency fund</li>
+                </ul>
+            </div>
+            <div class="resolution-category">
+                <div class="resolution-category-icon">👥</div>
+                <h3 class="resolution-category-title">Relationships</h3>
+                <ul class="resolution-list">
+                    <li>Spend quality time with family</li>
+                    <li>Connect with old friends</li>
+                    <li>Be a better listener</li>
+                    <li>Show more appreciation</li>
+                    <li>Build new friendships</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+<section class="quote-section">
+        <blockquote class="quote-text">
+            "Cheers to a new year and another chance for us to get it right."
+        </blockquote>
+        <p class="quote-author">— Oprah Winfrey</p>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Make 2026 Unforgettable?</h2>
+            <p class="cta-text">Join millions celebrating the start of an incredible new chapter. Share your goals, connect with loved ones, and make this year one for the books.</p>
+            <div class="cta-buttons">
+                <button class="cta-btn-secondary" onclick="celebrate()">Share the Joy</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-text">Made with <span class="footer-heart">❤️</span> for an Amazing 2026</p>
+    </footer>
+
+    <script>
+        // Loading Screen
+        let progress = 0;
+        const loadingPercentage = document.getElementById('loadingPercentage');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const loadingAudio = document.getElementById('loadingAudio');
+        
+        // Set volume to max, unmute and play immediately
+        loadingAudio.volume = 1.0;
+        loadingAudio.muted = false;
+        loadingAudio.play().catch(error => {
+            console.log('Autoplay error:', error);
+        });
+        
+        const loadingInterval = setInterval(() => {
+            progress += 2;
+            loadingPercentage.textContent = progress + '%';
+            
+            if (progress >= 100) {
+                clearInterval(loadingInterval);
+                setTimeout(() => {
+                    loadingScreen.classList.add('fade-out');
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 500);
+                }, 300);
+            }
+        }, 100);
+
+        // Countdown Timer to New Year 2026
+        function updateCountdown() {
+            const now = new Date();
+            const newYear = new Date('January 1, 2026 00:00:00');
+            const diff = newYear - now;
+            
+            if (diff <= 0) {
+                // If we're past New Year, show celebration message
+                document.querySelector('.countdown').innerHTML = '<div style="grid-column: 1/-1; font-size: 2rem; color: #ffd700;">🎉 Happy New Year 2026! 🎉</div>';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Animated Counter for Stats
+        function animateCounter(element) {
+            const target = parseInt(element.dataset.target);
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for Stats
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (!statNumber.dataset.animated) {
+                        animateCounter(statNumber);
+                        statNumber.dataset.animated = 'true';
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-item').forEach(item => {
+            statsObserver.observe(item);
+        });
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            document.querySelector('.hero').appendChild(sparkle);
+        }
+
+        for (let i = 0; i < 50; i++) {
+            createSparkle();
+        }
+
+        // Fireworks effect
+        function createFirework() {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24'];
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * 100 + '%';
+            firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.boxShadow = `0 0 20px ${colors[Math.floor(Math.random() * colors.length)]}`;
+            document.querySelector('.hero').appendChild(firework);
+            
+            setTimeout(() => firework.remove(), 1500);
+        }
+
+        function celebrate() {
+            // Play celebrate sound (replay loading audio)
+            loadingAudio.currentTime = 0;
+            loadingAudio.play().catch(error => {
+                console.log('Sound play error:', error);
+            });
+            
+            // Create fireworks
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createFirework(), i * 100);
+            }
+        }
+
+        // Auto-celebrate on load
+        setTimeout(() => {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createFirework(), i * 150);
+            }
+        }, 2000);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.wish-card, .timeline-item, .resolution-category').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
